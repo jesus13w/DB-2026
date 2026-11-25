@@ -75,11 +75,19 @@ INSERT INTO prestamos (usuario_id, libro_id, fecha_prestamo, fecha_devolucion) V
 (4, 2, '2026-11-08', NULL),           -- aún prestado
 (5, 9, '2026-10-25', '2026-11-10');   -- devuelto
 
-SELECT * FROM autores;
+SELECT * FROM prestamos;
 
 DESCRIBE prestamos;
 
+SELECT u.nombre, l.titulo, p.fecha_devolucion
+FROM prestamos p
+INNER JOIN usuarios u ON u.id = p.usuario_id
+INNER JOIN libros l ON l.id = p.libro_id
+WHERE u.id = 1;
+
+
 SELECT * FROM usuarios;
+SELECT * FROM libros;
 
 DELETE FROM usuarios WHERE id=10
 
