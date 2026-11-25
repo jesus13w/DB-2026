@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS necesidad (
 
 
 
+
 CREATE TABLE IF NOT EXISTS condicion_prioridad (
     id INT AUTO_INCREMENT PRIMARY KEY,
     embarazadas BOOLEAN NOT NULL,
@@ -186,3 +187,6 @@ CREATE TABLE IF NOT EXISTS entrega (
     FOREIGN KEY (id_jornada_entrega) REFERENCES jornada_entrega(id)
 
 ) ENGINE = InnoDB;
+
+
+
