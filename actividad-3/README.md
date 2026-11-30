@@ -12,7 +12,6 @@
 
 ## Script SQL
 
-El script completo con las consultas se encuentra en [`actividad_3-sql`](actividad_3-sql).
+El script completo con las consultas se encuentra en [actividad_3-sql](geografia.sql).
 
-## Evidencias y capturas de pantalla
 
