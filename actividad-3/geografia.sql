@@ -523,7 +523,7 @@ FROM departamento d
 WHERE d.codigo_iso3166_2 = "CO-ZPR"
 
 
-
+SELECT * FROM ciudad
 
 
 -- CONSULTA SOBRE LA CARGA ORIGINAL
@@ -541,7 +541,6 @@ FROM pais p
 INNER JOIN continente c ON p.id_continente = c.id_continente
 ORDER BY p.nombre ASC
 
-USE geografia
 
 --PREGUNTA 3
 SELECT d.nombre AS Divisiones, p.nombre AS Pais
@@ -556,5 +555,92 @@ FROM ciudad c
 RIGHT JOIN departamento d ON d.id_departamento = c.id_departamento
 GROUP BY c.id_departamento, d.nombre
 ORDER BY Numero_de_ciudades DESC
+
+-- Consultas de análisis después de la preparación común
+
+--PREGUNTA 5
+
+SELECT d.nombre AS Departamento, SUM(c.poblacion_estimada) AS poblacion_acumulada,
+CASE WHEN COUNT(c.poblacion_estimada)=0 THEN "NO" ELSE "SÍ" END AS Poblacion_conocida
+FROM departamento d
+INNER JOIN ciudad c ON d.id_departamento = c.id_departamento
+GROUP BY d.id_departamento
+ORDER BY poblacion_acumulada DESC
+
+--PREGUNTA 6
+Pregunta 6. Construya un informe único para Chocó, Valle del Cauca, Cauca y Nariño que incluya los cuatro departamentos, 
+cantidad de ciudades registradas, cantidad con estimaciones completas, población acumulada, superficie acumulada de las ciudades 
+con estimaciones completas, densidad conjunta y población promedio conocida. Conserve los departamentos sin estimaciones y distinga 
+datos desconocidos de ceros reales.
+
+SELECT d.nombre AS Departamento, COUNT(c.id_departamento) AS ciudades_registradas
+FROM departamento d
+LEFT JOIN ciudad c ON c.id_departamento = d.id_departamento
+INNER JOIN pais p ON p.id_pais = d.id_pais
+WHERE p.codigo_iso2 = "CO" AND d.codigo_iso3166_2 IN ("CO-CHO", "CO-CAU", "CO-VAC", "CO-NAR")
+GROUP BY c.id_departamento, d.nombre
+
+SELECT d.nombre AS Departamento, COUNT(c.poblacion_estimada) AS con_estimaciones
+FROM departamento d
+LEFT JOIN ciudad c ON c.id_departamento = d.id_departamento
+INNER JOIN pais p ON p.id_pais = d.id_pais
+WHERE p.codigo_iso2 = "CO" AND d.codigo_iso3166_2 IN ("CO-CHO", "CO-CAU", "CO-VAC", "CO-NAR")
+GROUP BY c.id_departamento, d.nombre
+
+SELECT d.nombre AS Departamento, COUNT(c.poblacion_estimada) AS con_estimaciones,
+SUM(c.poblacion_estimada) AS poblacion_acumulada
+FROM departamento d
+LEFT JOIN ciudad c ON c.id_departamento = d.id_departamento
+INNER JOIN pais p ON p.id_pais = d.id_pais
+WHERE p.codigo_iso2 = "CO" AND d.codigo_iso3166_2 IN ("CO-CHO", "CO-CAU", "CO-VAC", "CO-NAR")
+GROUP BY d.id_departamento, d.nombre;
+
+SELECT d.nombre AS Departamento,
+SUM(CASE WHEN c.poblacion_estimada IS NOT NULL AND c.superficie IS NOT NULL THEN c.superficie END) AS superficie_acumulada
+FROM departamento d
+LEFT JOIN ciudad c ON c.id_departamento = d.id_departamento
+INNER JOIN pais p ON p.id_pais = d.id_pais
+WHERE p.codigo_iso2 = "CO" AND d.codigo_iso3166_2 IN ("CO-CHO", "CO-CAU", "CO-VAC", "CO-NAR")
+GROUP BY d.id_departamento, d.nombre;
+
+SELECT d.nombre AS Departamento, ROUND( SUM(CASE WHEN c.poblacion_estimada IS NOT NULL AND c.superficie IS NOT NULL THEN c.poblacion_estimada END) / NULLIF(
+SUM( CASE WHEN c.poblacion_estimada IS NOT NULL AND c.superficie IS NOT NULL THEN c.superficie END), 0),2) AS densidad_conjunta
+FROM departamento d
+LEFT JOIN ciudad c ON c.id_departamento = d.id_departamento
+INNER JOIN pais p ON p.id_pais = d.id_pais
+WHERE p.codigo_iso2 = "CO" AND d.codigo_iso3166_2 IN ("CO-CHO", "CO-CAU", "CO-VAC", "CO-NAR")
+GROUP BY d.id_departamento, d.nombre;
+
+SELECT d.nombre AS Departamento, ROUND(AVG( CASE WHEN c.poblacion_estimada IS NOT NULL AND c.superficie IS NOT NULL THEN c.poblacion_estimada END),2) AS poblacion_promedio_conocida
+FROM departamento d
+LEFT JOIN ciudad c ON c.id_departamento = d.id_departamento
+INNER JOIN pais p ON p.id_pais = d.id_pais
+WHERE p.codigo_iso2 = "CO" AND d.codigo_iso3166_2 IN ("CO-CHO", "CO-CAU", "CO-VAC", "CO-NAR")
+GROUP BY d.id_departamento, d.nombre;
+
+
+
+
+
+
+--                 | Ciudades registradas | con estimaciones | población acomulada | Superficie acomulada (km^2) | Densidad conjunta | Población promedio
+--                 |                      |                  |                     |                             |                   |
+-- Chocó           |          1           |        1         |       320.000       |       3.300.00              |     39.39         |      130.000      
+--                 |                      |                  |                     |                             |                   |
+-- Valle del cauca |          4           |        4         |       130.000       |       8.708.00              |     353.70        |      770.000      
+--                 |                      |                  |                     |                             |                   |
+-- Cauca           |          1           |        1         |       515.000       |       512.00                |     625.00        |      320.000      
+--                 |                      |                  |                     |                             |                   |
+-- Nariño          |          2           |        2         |      3.080.000      |       2.800                 |     183.93        |      257.500      
+
+
+
+
+
+-- Operaciones de mantenimiento
+--PREGUNT 7
+
+UPDATE ciudad SET poblacion_estimada = 320000 WHERE nombre LIKE "%buenaventura%"
+
 
 
