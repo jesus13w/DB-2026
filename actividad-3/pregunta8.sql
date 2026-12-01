@@ -500,7 +500,7 @@ SELECT c.nombre
 from ciudad c
 INNER JOIN departamento d ON c.id_departamento = d.id_departamento
 inner join pais p ON p.id_pais = d.id_pais 
-where c.nombre LIKE "San%" AND c.poblacion_estimada IS NULL AND p.codigo_iso2 = "CO"
+where c.nombre LIKE "San%" AND c.poblacion_estimada IS NULL AND p.codigo_iso2 = "CO";
 
 -- DATOS BORRADOS
 INSERT INTO ciudad (id_departamento, codigo_divipola, nombre) VALUES
@@ -512,14 +512,14 @@ INSERT INTO ciudad (id_departamento, codigo_divipola, nombre) VALUES
 
 --BORRADO
 --para restaurar
-START TRANSACTION;
+START TRANSACTION
 --borra
 DELETE c FROM ciudad c
 INNER JOIN departamento d ON c.id_departamento = d.id_departamento
 INNER JOIN pais p ON p.id_pais = d.id_pais 
-WHERE c.nombre LIKE "San%" AND c.poblacion_estimada IS NULL AND p.codigo_iso2 = "CO";
+WHERE c.nombre LIKE "San%" AND c.poblacion_estimada IS NULL AND p.codigo_iso2 = "CO"
 --restaura
-ROLLBACK;
+ROLLBACK
 
 
 

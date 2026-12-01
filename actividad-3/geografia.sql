@@ -475,6 +475,7 @@ SELECT c.nombre AS ciudad,d.nombre AS departamento,p.nombre AS pais,co.nombre AS
 --PASO C1
 ALTER tABLE ciudad ADD poblacion_estimada INT UNSIGNED NULL DEFAULT NULL
 
+
 --PASO C2
 ALTER tABLE ciudad ADD superficie DECIMAL(10, 2) UNSIGNED NULL DEFAULT NULL
 
@@ -488,10 +489,10 @@ ALTER TABLE ciudad ADD anio_estimacion SMALLINT UNSIGNED DEFAULT NULL;
 ALTER TABLE ciudad MODIFY COLUMN nombre VARCHAR(200) NOT NULL;
 
 --PASO C6
-ALTER tABLE departamento ADD observacion VARCHAR(250)
-
-SELECT * FROM departamento
-ALTER TABLE departamento DROP COLUMN observacion
+ALTER tABLE departamento ADD observacion VARCHAR(250);
+DESCRIBE departamento;
+ALTER TABLE departamento DROP COLUMN observacion;
+DESCRIBE departamento;
 
 --PASO C7 
 UPDATE ciudad SET poblacion_estimada = 2500000, superficie = 380.00, anio_estimacion=2026 WHERE codigo_divipola="05001";
@@ -505,11 +506,15 @@ UPDATE ciudad SET poblacion_estimada = 320000, superficie = 512.00, anio_estimac
 UPDATE ciudad SET poblacion_estimada = 400000, superficie = 1100.00, anio_estimacion=2026 WHERE codigo_divipola="52001";
 UPDATE ciudad SET poblacion_estimada = 115000, superficie = 1700.00, anio_estimacion=2026 WHERE codigo_divipola="52356";
 
+SELECT c.* FROM ciudad c WHERE c.codigo_divipola  IN ("05001", "05088", "76001", "76109", "76520", "76834", "27001", "19001", "52001", "52356")
+
 --PASO C8
 INSERT INTO departamento (id_pais, codigo_iso3166_2, codigo_local, nombre, tipo)
 SELECT p.id_pais,"CO-ZPR", NULL, "Zona de Pruebas", "Zona experimental"
 FROM pais p
 WHERE p.codigo_iso2 = "CO";
+
+SELECT d.* FROM departamento d WHERE d.nombre = "Zona de Pruebas"
 
 --PASO C9
 INSERT INTO ciudad (id_departamento, codigo_divipola, nombre, poblacion_estimada, superficie, anio_estimacion)
@@ -522,8 +527,10 @@ SELECT d.id_departamento, NULL, "Villa Ensayo", 8000, 25.00, 2026
 FROM departamento d
 WHERE d.codigo_iso3166_2 = "CO-ZPR"
 
+SELECT c.*
+FROM ciudad c WHERE c.nombre IN ("Puerto Laboratorio", "Villa Ensayo");
 
-SELECT * FROM ciudad
+
 
 
 -- CONSULTA SOBRE LA CARGA ORIGINAL
@@ -543,7 +550,7 @@ ORDER BY p.nombre ASC
 
 
 --PREGUNTA 3
-SELECT d.nombre AS Divisiones, p.nombre AS Pais
+SELECT p.nombre AS Pais, d.nombre AS Divisiones
 FROM departamento d
 RIGHT JOIN pais p ON p.id_pais = d.id_pais
 ORDER BY p.nombre ASC
@@ -565,7 +572,7 @@ CASE WHEN COUNT(c.poblacion_estimada)=0 THEN "NO" ELSE "SÍ" END AS Poblacion_co
 FROM departamento d
 INNER JOIN ciudad c ON d.id_departamento = c.id_departamento
 GROUP BY d.id_departamento
-ORDER BY poblacion_acumulada DESC
+ORDER BY poblacion_acumulada DESC;
 
 --PREGUNTA 6
 Pregunta 6. Construya un informe único para Chocó, Valle del Cauca, Cauca y Nariño que incluya los cuatro departamentos, 
@@ -578,17 +585,16 @@ FROM departamento d
 LEFT JOIN ciudad c ON c.id_departamento = d.id_departamento
 INNER JOIN pais p ON p.id_pais = d.id_pais
 WHERE p.codigo_iso2 = "CO" AND d.codigo_iso3166_2 IN ("CO-CHO", "CO-CAU", "CO-VAC", "CO-NAR")
-GROUP BY c.id_departamento, d.nombre
+GROUP BY c.id_departamento, d.nombre;
 
 SELECT d.nombre AS Departamento, COUNT(c.poblacion_estimada) AS con_estimaciones
 FROM departamento d
 LEFT JOIN ciudad c ON c.id_departamento = d.id_departamento
 INNER JOIN pais p ON p.id_pais = d.id_pais
 WHERE p.codigo_iso2 = "CO" AND d.codigo_iso3166_2 IN ("CO-CHO", "CO-CAU", "CO-VAC", "CO-NAR")
-GROUP BY c.id_departamento, d.nombre
+GROUP BY c.id_departamento, d.nombre;
 
-SELECT d.nombre AS Departamento, COUNT(c.poblacion_estimada) AS con_estimaciones,
-SUM(c.poblacion_estimada) AS poblacion_acumulada
+SELECT d.nombre AS Departamento, SUM(c.poblacion_estimada) AS poblacion_acumulada
 FROM departamento d
 LEFT JOIN ciudad c ON c.id_departamento = d.id_departamento
 INNER JOIN pais p ON p.id_pais = d.id_pais
@@ -641,6 +647,8 @@ GROUP BY d.id_departamento, d.nombre;
 --PREGUNT 7
 
 UPDATE ciudad SET poblacion_estimada = 320000 WHERE nombre LIKE "%buenaventura%"
+
+SELECT c.* FROM ciudad c WHERE c.nombre LIKE "%buenaventura%"
 
 
 
