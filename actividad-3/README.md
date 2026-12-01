@@ -56,7 +56,8 @@ El script completo con las consultas se encuentra en [geografia.sql](geografia.s
 ![Evidencia Pregunta 7](evidencias/PREGUNTA7.png)
 
 ### Pregunta 8
-Script temporal para pregunta 8 [pregunta8.sql](evidencias/pregunta8.sql).
+Script temporal para pregunta 8 [pregunta8.sql](pregunta8.sql)
+
 ![Evidencia Pregunta 8](evidencias/PREGUNTA8.png)
 
 

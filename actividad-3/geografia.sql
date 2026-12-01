@@ -575,10 +575,6 @@ GROUP BY d.id_departamento
 ORDER BY poblacion_acumulada DESC;
 
 --PREGUNTA 6
-Pregunta 6. Construya un informe único para Chocó, Valle del Cauca, Cauca y Nariño que incluya los cuatro departamentos, 
-cantidad de ciudades registradas, cantidad con estimaciones completas, población acumulada, superficie acumulada de las ciudades 
-con estimaciones completas, densidad conjunta y población promedio conocida. Conserve los departamentos sin estimaciones y distinga 
-datos desconocidos de ceros reales.
 
 SELECT d.nombre AS Departamento, COUNT(c.id_departamento) AS ciudades_registradas
 FROM departamento d
@@ -623,10 +619,6 @@ LEFT JOIN ciudad c ON c.id_departamento = d.id_departamento
 INNER JOIN pais p ON p.id_pais = d.id_pais
 WHERE p.codigo_iso2 = "CO" AND d.codigo_iso3166_2 IN ("CO-CHO", "CO-CAU", "CO-VAC", "CO-NAR")
 GROUP BY d.id_departamento, d.nombre;
-
-
-
-
 
 
 --                 | Ciudades registradas | con estimaciones | población acomulada | Superficie acomulada (km^2) | Densidad conjunta | Población promedio
